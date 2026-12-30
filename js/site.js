@@ -8,6 +8,17 @@
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a') && nav.classList.contains('open')) btn.click(); });
 
+  // Logo: on the home page, glide back to the top. On other pages the link opens the home page at the top.
+  if (document.querySelector('.hero')) document.querySelectorAll('.brand').forEach(function (logo) {
+    logo.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (nav.classList.contains('open')) btn.click();
+      if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+      scrollTo({ top: 0 });
+    });
+  });
+
   // Studio hours, Reno time
   var H = [null, null, [12, 20], [12, 20], [12, 20], [8, 20], [8, 20]];
   var D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
